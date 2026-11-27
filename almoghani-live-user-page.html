@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07090e">
+  <title>ALMOGHANI LIVE | البث المباشر</title>
+  <style>
+    :root {
+      --bg:#07090e; --panel:#0d1119; --panel2:#090c12; --line:#292e38;
+      --gold:#f2bd58; --gold2:#b77c1d; --text:#edf0f5; --muted:#858b97;
+      --green:#51c58a; --red:#e36d6d;
+    }
+    *{box-sizing:border-box}
+    html{min-height:100%;background:var(--bg)}
+    body{margin:0;min-height:100vh;background:
+      radial-gradient(ellipse at 50% 0%,rgba(34,48,75,.28),transparent 45%),var(--bg);
+      color:var(--text);font-family:Tahoma,Arial,sans-serif}
+    button,a{font:inherit}
+    a{text-decoration:none;color:inherit}
+    .page{width:min(100%,920px);margin:auto;padding:18px 16px 42px}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;
+      padding:12px 2px 20px;border-bottom:1px solid #202530}
+    .brand{display:flex;align-items:center;gap:13px}
+    .brand-mark{width:58px;height:58px;display:grid;place-items:center;border-radius:19px;
+      color:var(--gold);font-size:27px;background:linear-gradient(145deg,#25221c,#0c0d11);
+      border:1px solid #86632c;box-shadow:0 0 0 4px rgba(191,143,55,.08),inset 0 0 18px #000}
+    .brand-name{font-size:clamp(20px,4vw,30px);font-weight:900;letter-spacing:.3px}
+    .brand-name span{color:var(--gold)}
+    .brand-sub{margin-top:3px;color:var(--muted);font-size:14px}
+    .status{display:flex;align-items:center;gap:9px;padding:10px 14px;border:1px solid #303541;
+      border-radius:30px;background:#10141c;color:#b9bec8;font-size:13px;white-space:nowrap}
+    .dot{width:9px;height:9px;border-radius:50%;background:#777e89;box-shadow:0 0 10px currentColor}
+    .dot.live{background:var(--green);color:var(--green)}
+    .hero{margin:22px 0 18px;padding:27px 20px;text-align:center;border:1px solid #303641;
+      border-radius:25px;background:radial-gradient(circle at 50% 42%,#1b263b 0,#0c111b 38%,#07090e 75%);
+      box-shadow:inset 0 0 0 2px rgba(255,255,255,.025),0 12px 34px #0008;position:relative;overflow:hidden}
+    .hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(202,157,75,.22);
+      width:300px;height:300px;border-radius:50%;left:50%;top:48%;transform:translate(-50%,-50%);pointer-events:none}
+    .hero:after{width:430px;height:430px;border-color:rgba(67,119,207,.16)}
+    .hero-icon{position:relative;z-index:1;width:76px;height:76px;margin:0 auto 16px;border-radius:24px;
+      display:grid;place-items:center;font-size:35px;color:var(--gold);
+      background:linear-gradient(145deg,#2c281f,#101217);border:1px solid #86632c;
+      box-shadow:0 8px 25px #0009}
+    .hero h1{position:relative;z-index:1;margin:0 0 10px;font-size:clamp(22px,5vw,30px)}
+    .hero p{position:relative;z-index:1;margin:0;color:var(--muted);line-height:1.9;font-size:15px}
+    .screen{margin-top:18px;border:1px solid #303641;border-radius:23px;overflow:hidden;
+      background:#05070b;box-shadow:inset 0 0 0 2px rgba(255,255,255,.025)}
+    .screen-head{display:flex;align-items:center;justify-content:space-between;gap:12px;
+      padding:16px 18px;border-bottom:1px solid #252a33;background:#0b0e14}
+    .screen-head strong{font-size:18px}
+    .screen-state{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
+    .player{aspect-ratio:16/9;min-height:190px;display:grid;place-items:center;position:relative;background:
+      radial-gradient(ellipse at center,#141d2c,#05070b 70%)}
+    .player iframe,.player video{width:100%;height:100%;position:absolute;inset:0;border:0;background:#000}
+    .empty{padding:28px;text-align:center;color:var(--muted);line-height:1.9}
+    .empty .big{font-size:42px;color:var(--gold);margin-bottom:8px}
+    .screen-foot{padding:13px 18px;border-top:1px solid #252a33;color:var(--muted);font-size:13px}
+    .section-title{margin:25px 2px 13px;font-size:20px;font-weight:800}
+    .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .action{min-height:82px;display:flex;align-items:center;gap:13px;padding:15px;
+      border:1px solid #343a46;border-radius:18px;color:var(--text);
+      background:linear-gradient(145deg,#151a23,#0a0d13);cursor:pointer;text-align:right;
+      transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,filter .18s ease}
+    .action:hover{transform:translateY(-2px);border-color:#9b7539;box-shadow:0 8px 22px #0008,0 0 16px #d69d3a18}
+    .action:active{transform:scale(.985);filter:brightness(1.12)}
+    .action:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+    .action.primary{grid-column:1/-1;justify-content:center;min-height:74px;
+      color:#15100a;font-size:20px;font-weight:900;border-color:#f4cd7c;
+      background:linear-gradient(180deg,#ffd77e,#d69a31);box-shadow:0 8px 24px #b77c1d25}
+    .action.primary:hover{box-shadow:0 10px 28px #d69a3150}
+    .action-icon{flex:0 0 48px;width:48px;height:48px;display:grid;place-items:center;
+      border-radius:15px;color:var(--gold);font-size:23px;background:#090c12;border:1px solid #333947}
+    .action.primary .action-icon{background:#17120a;border-color:#9d6c20;color:#ffd77e}
+    .action-copy{min-width:0}
+    .action-copy b{display:block;font-size:16px;margin-bottom:5px}
+    .action-copy small{display:block;color:var(--muted);font-size:12px;line-height:1.5}
+    .action.primary small{color:#39290e}
+    .refreshing .refresh-icon{animation:spin .8s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .note{margin-top:17px;padding:14px 16px;border:1px solid #272d37;border-radius:15px;
+      background:#0b0e14;color:var(--muted);font-size:13px;line-height:1.8}
+    .footer{text-align:center;color:#626976;font-size:12px;padding:25px 0 5px}
+    .modal{position:fixed;inset:0;z-index:10;display:none;place-items:center;padding:18px;background:#000b}
+    .modal.open{display:grid}
+    .modal-card{width:min(100%,520px);max-height:85vh;overflow:auto;padding:20px;border-radius:20px;
+      border:1px solid #66502c;background:#0d1119;box-shadow:0 20px 70px #000}
+    .modal-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+    .modal-top h2{font-size:19px;margin:0}
+    .close{width:38px;height:38px;border-radius:12px;border:1px solid #353b47;background:#171c26;color:white;cursor:pointer}
+    .modal-card p{color:var(--muted);line-height:1.9;font-size:14px}
+    .modal-card iframe{width:100%;height:55vh;border:0;border-radius:12px;background:#05070b}
+    @media(max-width:520px){
+      .page{padding:12px 12px 32px}.topbar{align-items:flex-start}.status{font-size:11px;padding:8px 10px}
+      .brand-mark{width:49px;height:49px}.brand-sub{font-size:12px}.hero{padding:24px 14px}
+      .actions{gap:9px}.action{min-height:78px;padding:11px;gap:9px}.action-icon{width:40px;height:40px;flex-basis:40px;font-size:20px}
+      .action-copy b{font-size:14px}.action-copy small{font-size:11px}
+    }
+    @media(max-width:360px){.actions{grid-template-columns:1fr}.action.primary{grid-column:auto}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">◉</div>
+        <div>
+          <div class="brand-name">ALMOGHANI <span>LIVE</span></div>
+          <div class="brand-sub">البث المباشر</div>
+        </div>
+      </div>
+      <div class="status"><span class="dot" id="headerDot"></span><span id="headerStatus">البث غير متصل</span></div>
+    </header>
+
+    <section class="hero" aria-label="مقدمة البث">
+      <div class="hero-icon" aria-hidden="true">◉</div>
+      <h1 id="heroTitle">مرحباً بك في البث المباشر</h1>
+      <p id="heroMessage">يمكنك مشاهدة البث والتواصل معي من خلال الأزرار التالية.</p>
+    </section>
+
+    <section class="screen" aria-label="مشغل البث المباشر">
+      <div class="screen-head">
+        <strong>البث المباشر</strong>
+        <span class="screen-state"><span class="dot" id="screenDot"></span><span id="screenStatus">بانتظار البث</span></span>
+      </div>
+      <div class="player" id="player">
+        <div class="empty" id="emptyState">
+          <div class="big" aria-hidden="true">◉</div>
+          <strong>لا يوجد بث معروض حالياً</strong>
+          <div>اضغط على زر «عرض البث المباشر» لمشاهدة البث عند توفره.</div>
+        </div>
+      </div>
+      <div class="screen-foot" id="lastUpdate">حالة البث: لم يتم التحديث بعد</div>
+    </section>
+
+    <h2 class="section-title">خدمات الموقع</h2>
+    <section class="actions" aria-label="أزرار المستخدم">
+      <a class="action" id="siteButton" href="#" target="_blank" rel="noopener">
+        <span class="action-icon" aria-hidden="true">⌂</span>
+        <span class="action-copy"><b>رابط موقعي</b><small>زيارة الموقع الإلكتروني</small></span>
+      </a>
+
+      <button class="action" id="refreshButton" type="button">
+        <span class="action-icon refresh-icon" aria-hidden="true">⟳</span>
+        <span class="action-copy"><b>تحديث البث</b><small>تحديث حالة ومحتوى البث</small></span>
+      </button>
+
+      <a class="action" id="contactButton" href="#" target="_blank" rel="noopener">
+        <span class="action-icon" aria-hidden="true">✉</span>
+        <span class="action-copy"><b>راسلني</b><small>التواصل والمراسلة المباشرة</small></span>
+      </a>
+
+      <button class="action" id="aiButton" type="button">
+        <span class="action-icon" aria-hidden="true">✧</span>
+        <span class="action-copy"><b>شات الذكاء الاصطناعي</b><small>افتح نافذة المحادثة الذكية</small></span>
+      </button>
+
+      <button class="action primary" id="watchButton" type="button">
+        <span class="action-icon" aria-hidden="true">▶</span>
+        <span class="action-copy"><b>عرض البث المباشر</b><small>مشاهدة البث داخل الصفحة</small></span>
+      </button>
+    </section>
+
+    <div class="note">هذه واجهة مخصصة للزوار والمستخدمين فقط. لا تحتوي على أدوات إدارة أو تحكم بالأدمن. قد يتطلب تشغيل البث رابط تضمين (Embed) صالحاً من مزود البث.</div>
+    <footer class="footer">© ALMOGHANI LIVE — جميع الحقوق محفوظة</footer>
+  </main>
+
+  <div class="modal" id="aiModal" role="dialog" aria-modal="true" aria-labelledby="aiTitle">
+    <div class="modal-card">
+      <div class="modal-top"><h2 id="aiTitle">شات الذكاء الاصطناعي</h2><button class="close" id="closeModal" aria-label="إغلاق">✕</button></div>
+      <div id="aiContent"><p>لم يتم ربط خدمة الذكاء الاصطناعي بعد. أضف رابط واجهة الشات في إعدادات الصفحة داخل المتغير AI_CHAT_URL.</p></div>
+    </div>
+  </div>
+
+  <script>
+    /* عدّل الروابط التالية فقط لتخصيص الصفحة */
+    const CONFIG = {
+      SITE_URL: "https://almoghani.net",
+      CONTACT_URL: "https://wa.me/9665XXXXXXXX", // استبدل X برقم واتساب مع مفتاح الدولة
+      AI_CHAT_URL: "",                         // رابط واجهة شات الذكاء الاصطناعي
+      LIVE_STREAM_URL: ""                      // رابط بث قابل للتضمين Embed
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const siteButton = $("siteButton");
+    const contactButton = $("contactButton");
+    const player = $("player");
+    let streamFrame = null;
+
+    siteButton.href = CONFIG.SITE_URL || "#";
+    contactButton.href = CONFIG.CONTACT_URL || "#";
+    if (!CONFIG.SITE_URL) siteButton.setAttribute("aria-disabled", "true");
+    if (!CONFIG.CONTACT_URL || CONFIG.CONTACT_URL.includes("X")) {
+      contactButton.addEventListener("click", (event) => {
+        event.preventDefault();
+        alert("أضف رقم واتساب الصحيح في المتغير CONTACT_URL أعلى الصفحة.");
+      });
+    }
+
+    function setStatus(isLive, message) {
+      $("headerStatus").textContent = isLive ? "البث متاح" : "البث غير متصل";
+      $("screenStatus").textContent = isLive ? "متاح للمشاهدة" : "بانتظار البث";
+      $("headerDot").classList.toggle("live", isLive);
+      $("screenDot").classList.toggle("live", isLive);
+      $("lastUpdate").textContent = message;
+    }
+
+    function showStream() {
+      const url = CONFIG.LIVE_STREAM_URL.trim();
+      if (!url) {
+        $("heroTitle").textContent = "لا يوجد بث نشط حالياً";
+        $("heroMessage").textContent = "سيظهر البث هنا بمجرد إضافة رابط المشاهدة في إعدادات الصفحة.";
+        setStatus(false, "حالة البث: لا يوجد رابط بث مضاف");
+        $("emptyState").style.display = "block";
+        return;
+      }
+      $("emptyState").style.display = "none";
+      if (streamFrame) streamFrame.remove();
+      streamFrame = document.createElement("iframe");
+      streamFrame.src = url;
+      streamFrame.title = "البث المباشر";
+      streamFrame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      streamFrame.allowFullscreen = true;
+      player.appendChild(streamFrame);
+      $("heroTitle").textContent = "البث المباشر";
+      $("heroMessage").textContent = "استمتع بالمشاهدة.";
+      setStatus(true, "تم تحميل رابط البث: " + new Date().toLocaleTimeString("ar-SA"));
+    }
+
+    $("watchButton").addEventListener("click", () => {
+      showStream();
+      $("player").scrollIntoView({behavior:"smooth", block:"center"});
+    });
+
+    $("refreshButton").addEventListener("click", (event) => {
+      const button = event.currentTarget;
+      button.classList.add("refreshing");
+      button.disabled = true;
+      if (CONFIG.LIVE_STREAM_URL.trim()) showStream();
+      else setStatus(false, "آخر تحديث: " + new Date().toLocaleTimeString("ar-SA") + " — لا يوجد رابط بث مضاف");
+      window.setTimeout(() => { button.classList.remove("refreshing"); button.disabled = false; }, 700);
+    });
+
+    $("aiButton").addEventListener("click", () => {
+      const content = $("aiContent");
+      content.innerHTML = "";
+      if (CONFIG.AI_CHAT_URL.trim()) {
+        const frame = document.createElement("iframe");
+        frame.src = CONFIG.AI_CHAT_URL;
+        frame.title = "شات الذكاء الاصطناعي";
+        content.appendChild(frame);
+      } else {
+        const p = document.createElement("p");
+        p.textContent = "لم يتم ربط خدمة الذكاء الاصطناعي بعد. أضف رابط واجهة الشات في المتغير AI_CHAT_URL أعلى الصفحة.";
+        content.appendChild(p);
+      }
+      $("aiModal").classList.add("open");
+    });
+    function closeModal(){ $("aiModal").classList.remove("open"); }
+    $("closeModal").addEventListener("click", closeModal);
+    $("aiModal").addEventListener("click", (event) => { if (event.target === $("aiModal")) closeModal(); });
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeModal(); });
+
+    setStatus(false, "حالة البث: بانتظار رابط البث");
+  </script>
+</body>
+</html>
