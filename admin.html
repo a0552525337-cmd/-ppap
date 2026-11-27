@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080a0f"><title>ALMOGHANI LIVE | لوحة التحكم</title>
+<style>
+:root{--bg:#080a0f;--panel:#10141d;--panel2:#0b0f16;--line:#2b303b;--gold:#e8b653;--gold2:#bd8427;--txt:#edf0f5;--muted:#89909c;--green:#54c58c;--red:#df7070}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1a2539 0,transparent 42%),var(--bg);color:var(--txt);font-family:Tahoma,Arial,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+aside{background:#090c12;border-left:1px solid var(--line);padding:22px 15px;position:sticky;top:0;height:100vh}
+.brand{font-size:22px;font-weight:900;padding:5px 9px 23px}.brand span{color:var(--gold)}.sub{color:var(--muted);font-size:12px;margin-top:6px;font-weight:400}
+nav{display:grid;gap:7px}.nav{width:100%;text-align:right;border:1px solid transparent;background:transparent;color:#aeb4bf;padding:13px 14px;border-radius:12px}
+.nav:hover,.nav.active{color:var(--gold);border-color:#69512c;background:linear-gradient(100deg,#2a2114,#11151d)}
+.aside-foot{position:absolute;bottom:20px;right:20px;left:20px;color:#727987;font-size:11px;line-height:1.8}
+main{min-width:0;padding:26px clamp(14px,3vw,34px) 50px;max-width:1500px;width:100%;margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:25px}.top h1{font-size:25px;margin:0}.top p{color:var(--muted);font-size:13px;margin:8px 0 0}
+.pill{border:1px solid #34533f;background:#102017;color:#81d5a7;border-radius:30px;padding:9px 13px;font-size:12px;white-space:nowrap}
+.section{display:none}.section.active{display:block}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.card,.panel{background:linear-gradient(145deg,#141923,#0c1017);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:0 8px 24px #0003}
+.metric{color:var(--muted);font-size:12px}.number{font-size:27px;font-weight:900;margin-top:10px;color:var(--gold)}
+.panel{margin-bottom:15px}.panel h2{font-size:17px;margin:0 0 15px}.muted{color:var(--muted);font-size:13px;line-height:1.8}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field{display:grid;gap:7px}.field.full{grid-column:1/-1}label{font-size:12px;color:#b9bfca}
+input,textarea,select{width:100%;background:#080b11;border:1px solid #343b48;border-radius:11px;padding:12px;color:var(--txt);outline:none;min-width:0}
+input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #e8b65318}textarea{min-height:86px;resize:vertical}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.btn{border:1px solid #444b58;border-radius:11px;padding:10px 15px;background:#171d28;color:var(--txt)}
+.btn:hover{border-color:var(--gold)}.btn.gold{background:linear-gradient(#ffd77e,#d49a35);border-color:#f2ca79;color:#1a1207;font-weight:900}.btn.danger{border-color:#743d43;color:#ff9a9a;background:#241317}.btn.small{padding:7px 10px;font-size:12px}
+.list{display:grid;gap:9px}.item{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#0a0e15;border:1px solid #2a303b;border-radius:13px;padding:12px}
+.item-main{min-width:0}.item-main b{display:block;font-size:14px;overflow-wrap:anywhere}.item-main small{display:block;color:var(--muted);margin-top:5px;overflow-wrap:anywhere}
+.item-actions{display:flex;gap:6px;flex-wrap:wrap}.tag{font-size:11px;color:var(--gold);border:1px solid #65502d;border-radius:30px;padding:5px 8px}
+.preview{border:1px dashed #454d5c;border-radius:14px;padding:16px;background:#090d14;color:var(--muted);min-height:100px}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}.colorfield{display:flex;align-items:center;gap:10px;background:#090d14;padding:8px;border:1px solid #303744;border-radius:10px}.colorfield input{width:42px;height:35px;padding:2px}
+hr{border:0;border-top:1px solid #292f39;margin:17px 0}.toast{position:fixed;bottom:20px;left:20px;background:#14251c;border:1px solid #3d7957;color:#a4e4bc;padding:13px 18px;border-radius:12px;display:none;z-index:9}
+.modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;padding:15px;z-index:10}.modal.open{display:grid}.dialog{width:min(520px,100%);background:#111722;border:1px solid #72572e;border-radius:18px;padding:20px}.dialog h3{margin:0 0 10px}.dialog p{color:var(--muted);line-height:1.8}
+.mobilebar{display:none}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.app{display:block}aside{position:sticky;z-index:5;top:0;height:auto;padding:10px;border-left:0;border-bottom:1px solid var(--line)}.brand{padding:5px 8px 10px;font-size:19px}.brand .sub{display:none}nav{display:flex;overflow:auto;gap:6px}.nav{white-space:nowrap;width:auto;padding:10px 12px;font-size:12px}.aside-foot{display:none}main{padding:18px 12px 35px}.top h1{font-size:20px}.top{align-items:flex-start}.pill{font-size:10px}.grid2{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+@media(max-width:370px){.cards{grid-template-columns:1fr}}
+</style></head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand">ALMOGHANI <span>LIVE</span><div class="sub">مركز إدارة واجهة المستخدم</div></div>
+  <nav>
+    <button class="nav active" data-page="overview">◈ نظرة عامة</button>
+    <button class="nav" data-page="buttons">▦ إدارة الأزرار</button>
+    <button class="nav" data-page="fallback">▣ شاشة العرض البديلة</button>
+    <button class="nav" data-page="banners">▤ البنرات والصور</button>
+    <button class="nav" data-page="movies">▣ الأفلام والمجموعات</button>
+    <button class="nav" data-page="theme">✧ الهوية البصرية</button>
+    <button class="nav" data-page="settings">⚙ الإعدادات والنسخ</button>
+  </nav>
+  <div class="aside-foot">لوحة إدارة المحتوى<br>التغييرات تحفظ محلياً على هذا المتصفح، وتظهر لصفحة المستخدم على نفس النطاق بعد ربطها بنفس مخزن البيانات.</div>
+</aside>
+<main>
+<header class="top"><div><h1 id="pageTitle">نظرة عامة</h1><p>إدارة محتوى ALMOGHANI LIVE وواجهة العرض للمستخدمين</p></div><span class="pill">● لوحة الإدارة</span></header>
+
+<section class="section active" id="overview">
+ <div class="cards">
+  <div class="card"><div class="metric">الأزرار النشطة</div><div class="number" id="mButtons">0</div></div>
+  <div class="card"><div class="metric">البنرات</div><div class="number" id="mBanners">0</div></div>
+  <div class="card"><div class="metric">الأفلام</div><div class="number" id="mMovies">0</div></div>
+  <div class="card"><div class="metric">مجموعات الأفلام</div><div class="number" id="mGroups">0</div></div>
+ </div>
+ <div class="panel"><h2>ملخص التحكم</h2><p class="muted">استخدم الأقسام لإدارة عناصر صفحة المستخدم. اضغط «حفظ وتطبيق» داخل القسم لحفظ التغييرات. يمكن تصدير نسخة احتياطية واستيرادها من قسم الإعدادات.</p><div class="row"><button class="btn gold" onclick="showPage('buttons')">إدارة الأزرار</button><button class="btn" onclick="showPage('movies')">إدارة الأفلام</button><button class="btn" onclick="showPage('theme')">تخصيص التصميم</button></div></div>
+ <div class="panel"><h2>حالة الربط</h2><div class="preview" id="storageState">يتم حفظ الإعدادات في Local Storage لهذا النطاق.</div></div>
+</section>
+
+<section class="section" id="buttons">
+ <div class="panel"><h2>إضافة / تعديل زر</h2><input type="hidden" id="buttonId">
+ <div class="formgrid">
+  <div class="field"><label>اسم الزر الظاهر</label><input id="buttonName" placeholder="مثال: رابط موقعي"></div>
+  <div class="field"><label>نوع الإجراء</label><select id="buttonType"><option value="link">فتح رابط</option><option value="refresh">تحديث البث</option><option value="chat">فتح الشات</option><option value="watch">عرض البث</option><option value="message">مراسلة</option><option value="custom">إجراء مخصص (رابط)</option></select></div>
+  <div class="field"><label>الرابط / الوجهة</label><input id="buttonUrl" placeholder="https://..."></div>
+  <div class="field"><label>الأيقونة (رمز أو Emoji)</label><input id="buttonIcon" placeholder="⌂ أو ▶"></div>
+  <div class="field"><label>ترتيب العرض</label><input id="buttonOrder" type="number" value="1"></div>
+  <div class="field"><label>الحالة</label><select id="buttonEnabled"><option value="true">ظاهر للمستخدم</option><option value="false">مخفي</option></select></div>
+ </div><div class="row" style="margin-top:14px"><button class="btn gold" onclick="saveButton()">حفظ الزر</button><button class="btn" onclick="clearButtonForm()">تفريغ الحقول</button></div></div>
+ <div class="panel"><h2>الأزرار الحالية</h2><div class="list" id="buttonList"></div></div>
+</section>
+
+<section class="section" id="fallback">
+ <div class="panel"><h2>محتوى شاشة العرض عند عدم وجود بث مباشر</h2><div class="formgrid">
+  <div class="field"><label>نوع العرض البديل</label><select id="fallbackType"><option value="message">رسالة ترحيبية</option><option value="video">فيديو مسجل / رابط فيديو</option><option value="embed">رابط تضمين بث بديل</option><option value="image">صورة ثابتة</option></select></div>
+  <div class="field"><label>عنوان العرض</label><input id="fallbackTitle" placeholder="مرحباً بكم في ALMOGHANI LIVE"></div>
+  <div class="field full"><label>الرابط (فيديو / تضمين / صورة)</label><input id="fallbackUrl" placeholder="https://..."></div>
+  <div class="field full"><label>الرسالة أو الوصف</label><textarea id="fallbackText" placeholder="سيبدأ البث قريباً..."></textarea></div>
+  <div class="field"><label>تفعيل العرض البديل</label><select id="fallbackEnabled"><option value="true">مفعل</option><option value="false">غير مفعل</option></select></div>
+ </div><div class="row" style="margin-top:14px"><button class="btn gold" onclick="saveFallback()">حفظ وتطبيق</button></div></div>
+ <div class="panel"><h2>معاينة</h2><div class="preview" id="fallbackPreview">ستظهر معاينة المحتوى البديل هنا.</div></div>
+</section>
+
+<section class="section" id="banners">
+ <div class="panel"><h2>إضافة / تعديل بنر أو صورة</h2><input type="hidden" id="bannerId"><div class="formgrid">
+  <div class="field"><label>عنوان البنر</label><input id="bannerTitle" placeholder="عنوان العرض"></div>
+  <div class="field"><label>رابط الصورة</label><input id="bannerImage" placeholder="https://..."></div>
+  <div class="field"><label>رابط عند الضغط (اختياري)</label><input id="bannerLink" placeholder="https://..."></div>
+  <div class="field"><label>الحالة</label><select id="bannerEnabled"><option value="true">ظاهر</option><option value="false">مخفي</option></select></div>
+ </div><div class="row" style="margin-top:14px"><button class="btn gold" onclick="saveBanner()">حفظ البنر</button><button class="btn" onclick="clearBannerForm()">تفريغ</button></div></div>
+ <div class="panel"><h2>البنرات الحالية</h2><div class="list" id="bannerList"></div></div>
+</section>
+
+<section class="section" id="movies">
+ <div class="panel"><h2>إدارة مجموعات الأفلام</h2><div class="formgrid">
+  <div class="field"><label>اسم المجموعة الجديدة</label><input id="groupName" placeholder="أفلام عربية"></div>
+  <div class="field"><label>وصف المجموعة</label><input id="groupDesc" placeholder="أفضل الأفلام المختارة"></div>
+ </div><div class="row" style="margin-top:12px"><button class="btn gold" onclick="addGroup()">إضافة مجموعة</button></div><hr><div class="list" id="groupList"></div></div>
+ <div class="panel"><h2>إضافة / تعديل فيلم</h2><input type="hidden" id="movieId"><div class="formgrid">
+  <div class="field"><label>عنوان الفيلم</label><input id="movieTitle" placeholder="اسم الفيلم"></div>
+  <div class="field"><label>المجموعة</label><select id="movieGroup"></select></div>
+  <div class="field full"><label>الوصف</label><textarea id="movieDesc" placeholder="نبذة عن الفيلم"></textarea></div>
+  <div class="field"><label>رابط الصورة / الملصق</label><input id="movieImage" placeholder="https://..."></div>
+  <div class="field"><label>رابط الفيلم أو ملفه</label><input id="movieUrl" placeholder="https://..."></div>
+  <div class="field"><label>الحالة</label><select id="movieEnabled"><option value="true">متاح للمستخدم</option><option value="false">مخفي</option></select></div>
+ </div><div class="row" style="margin-top:14px"><button class="btn gold" onclick="saveMovie()">حفظ الفيلم</button><button class="btn" onclick="clearMovieForm()">تفريغ</button></div></div>
+ <div class="panel"><h2>قائمة الأفلام</h2><div class="list" id="movieList"></div></div>
+</section>
+
+<section class="section" id="theme">
+ <div class="panel"><h2>ألوان الواجهة</h2><div class="formgrid">
+  <div class="field"><label>اللون الأساسي</label><div class="colorfield"><input type="color" id="colorPrimary"><span>لون الأزرار والعناصر البارزة</span></div></div>
+  <div class="field"><label>اللون الثانوي</label><div class="colorfield"><input type="color" id="colorSecondary"><span>الحدود والتفاصيل</span></div></div>
+  <div class="field"><label>لون الخلفية</label><div class="colorfield"><input type="color" id="colorBackground"><span>خلفية الصفحة</span></div></div>
+  <div class="field"><label>لون النص</label><div class="colorfield"><input type="color" id="colorText"><span>النصوص والعناوين</span></div></div>
+ </div><hr><h2>الخطوط والأحجام</h2><div class="formgrid">
+  <div class="field"><label>نوع الخط</label><select id="fontFamily"><option value="Tahoma,Arial,sans-serif">Tahoma</option><option value="Arial,sans-serif">Arial</option><option value="sans-serif">Sans-serif</option><option value="Georgia,serif">Georgia</option><option value="'Courier New',monospace">Courier New</option></select></div>
+  <div class="field"><label>حجم النص الأساسي (px)</label><input type="number" id="fontSize" min="12" max="24"></div>
+  <div class="field"><label>حجم العناوين (px)</label><input type="number" id="headingSize" min="18" max="42"></div>
+  <div class="field"><label>حجم الأزرار (px)</label><input type="number" id="buttonSize" min="12" max="24"></div>
+ </div><div class="row" style="margin-top:15px"><button class="btn gold" onclick="saveTheme()">حفظ وتطبيق الهوية</button><button class="btn" onclick="resetTheme()">استعادة الافتراضي</button></div></div>
+ <div class="panel"><h2>معاينة الألوان والخط</h2><div class="preview" id="themePreview">ALMOGHANI LIVE — معاينة شكل النصوص والأزرار</div></div>
+</section>
+
+<section class="section" id="settings">
+ <div class="panel"><h2>روابط الربط</h2><p class="muted">هذه الروابط تعرضها صفحة المستخدم. ضع روابطك الحقيقية قبل نشر الصفحة.</p><div class="formgrid">
+  <div class="field"><label>رابط الموقع</label><input id="siteUrl" placeholder="https://almoghani.net"></div>
+  <div class="field"><label>رابط التواصل</label><input id="contactUrl" placeholder="https://wa.me/..."></div>
+  <div class="field"><label>رابط شات الذكاء الاصطناعي</label><input id="aiUrl" placeholder="https://..."></div>
+  <div class="field"><label>رابط البث المباشر / التضمين</label><input id="liveUrl" placeholder="https://..."></div>
+ </div><div class="row" style="margin-top:14px"><button class="btn gold" onclick="saveLinks()">حفظ الروابط</button></div></div>
+ <div class="panel"><h2>نسخ احتياطي واستعادة</h2><p class="muted">صدّر إعداداتك إلى ملف JSON واحتفظ به. الاستيراد يستبدل الإعدادات الحالية بعد تأكيدك.</p><div class="row"><button class="btn gold" onclick="exportData()">تصدير نسخة احتياطية</button><label class="btn" for="importFile">استيراد نسخة</label><input id="importFile" type="file" accept="application/json" style="display:none" onchange="importData(event)"><button class="btn danger" onclick="confirmReset()">إعادة ضبط جميع البيانات</button></div></div>
+ <div class="panel"><h2>تنبيه تقني</h2><p class="muted">هذه النسخة تحفظ البيانات في Local Storage. لكي تصل التعديلات إلى جميع زوار الموقع ومن أجهزة مختلفة، يلزم ربط اللوحة وقالب المستخدم بقاعدة بيانات وخادم API مع تسجيل دخول وصلاحيات مدير. لا تضع مفاتيح سرية أو بيانات دخول داخل ملف HTML.</p></div>
+</section>
+</main></div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="confirmModal"><div class="dialog"><h3>تأكيد الحذف</h3><p id="confirmText">هل أنت متأكد؟</p><div class="row"><button class="btn danger" id="confirmYes">نعم، احذف</button><button class="btn" onclick="closeConfirm()">إلغاء</button></div></div></div>
+<script>
+const KEY='almoghani_live_site_v1';
+const defaults={
+ buttons:[
+  {id:'site',name:'رابط موقعي',type:'link',url:'https://almoghani.net',icon:'⌂',order:1,enabled:true},
+  {id:'refresh',name:'تحديث البث',type:'refresh',url:'',icon:'⟳',order:2,enabled:true},
+  {id:'contact',name:'راسلني',type:'message',url:'',icon:'✉',order:3,enabled:true},
+  {id:'ai',name:'شات الذكاء الاصطناعي',type:'chat',url:'',icon:'✧',order:4,enabled:true},
+  {id:'watch',name:'عرض البث المباشر',type:'watch',url:'',icon:'▶',order:5,enabled:true}
+ ],
+ fallback:{type:'message',title:'مرحباً بك في ALMOGHANI LIVE',text:'سيبدأ البث قريباً، ابقَ معنا.',url:'',enabled:true},
+ banners:[],groups:[{id:'group_default',name:'أفلام مميزة',desc:'مجموعة الأفلام الرئيسية'}],movies:[],
+ theme:{primary:'#e8b653',secondary:'#bd8427',background:'#080a0f',text:'#edf0f5',fontFamily:'Tahoma,Arial,sans-serif',fontSize:15,headingSize:26,buttonSize:15},
+ links:{site:'https://almoghani.net',contact:'',ai:'',live:''}
+};
+let data=load();
+function clone(x){return JSON.parse(JSON.stringify(x))}
+function load(){try{return {...clone(defaults),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return clone(defaults)}}
+function persist(msg='تم الحفظ وتطبيق التغييرات'){localStorage.setItem(KEY,JSON.stringify(data));renderAll();toast(msg)}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
+function uid(){return 'id_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7)}
+function showPage(id){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('pageTitle').textContent=document.querySelector('.nav.active').textContent.trim();if(id==='fallback')previewFallback();if(id==='theme')previewTheme()}
+document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function ask(text,fn){document.getElementById('confirmText').textContent=text;document.getElementById('confirmModal').classList.add('open');document.getElementById('confirmYes').onclick=()=>{closeConfirm();fn()}}
+function closeConfirm(){document.getElementById('confirmModal').classList.remove('open')}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderButtons(){let el=document.getElementById('buttonList');el.innerHTML=data.buttons.slice().sort((a,b)=>a.order-b.order).map(b=>`<div class="item"><div class="item-main"><b>${esc(b.icon)} ${esc(b.name)} ${b.enabled?'':'(مخفي)'}</b><small>${esc(b.type)} · ${esc(b.url||'لا يوجد رابط')}</small></div><div class="item-actions"><button class="btn small" onclick="editButton('${b.id}')">تعديل</button><button class="btn small danger" onclick="delButton('${b.id}')">حذف</button></div></div>`).join('')||'<p class="muted">لا توجد أزرار.</p>'}
+function clearButtonForm(){['buttonId','buttonName','buttonUrl','buttonIcon'].forEach(id=>document.getElementById(id).value='');buttonOrder.value='1';buttonType.value='link';buttonEnabled.value='true'}
+function saveButton(){let name=buttonName.value.trim();if(!name)return alert('اكتب اسم الزر');let id=buttonId.value||uid();let old=data.buttons.find(x=>x.id===id);let obj={id,name,type:buttonType.value,url:buttonUrl.value.trim(),icon:buttonIcon.value.trim()||'●',order:+buttonOrder.value||1,enabled:buttonEnabled.value==='true'};data.buttons=data.buttons.filter(x=>x.id!==id);data.buttons.push(obj);persist('تم حفظ الزر');clearButtonForm()}
+function editButton(id){let b=data.buttons.find(x=>x.id===id);buttonId.value=b.id;buttonName.value=b.name;buttonType.value=b.type;buttonUrl.value=b.url;buttonIcon.value=b.icon;buttonOrder.value=b.order;buttonEnabled.value=String(b.enabled);showPage('buttons')}
+function delButton(id){ask('سيتم حذف هذا الزر من واجهة المستخدم. هل تريد المتابعة؟',()=>{data.buttons=data.buttons.filter(x=>x.id!==id);persist('تم حذف الزر')})}
+function saveFallback(){data.fallback={type:fallbackType.value,title:fallbackTitle.value,text:fallbackText.value,url:fallbackUrl.value.trim(),enabled:fallbackEnabled.value==='true'};persist('تم حفظ شاشة العرض البديلة');previewFallback()}
+function previewFallback(){let f=data.fallback;fallbackPreview.textContent=f.enabled?`${f.title} — ${f.text} (${f.type}${f.url?' · '+f.url:''})`:'العرض البديل غير مفعل'}
+function renderBanners(){bannerList.innerHTML=data.banners.map(b=>`<div class="item"><div class="item-main"><b>${esc(b.title)}</b><small>${esc(b.image||'بدون صورة')} · ${b.enabled?'ظاهر':'مخفي'}</small></div><div class="item-actions"><button class="btn small" onclick="editBanner('${b.id}')">تعديل</button><button class="btn small danger" onclick="delBanner('${b.id}')">حذف</button></div></div>`).join('')||'<p class="muted">لا توجد بنرات بعد.</p>'}
+function clearBannerForm(){bannerId.value=bannerTitle.value=bannerImage.value=bannerLink.value='';bannerEnabled.value='true'}
+function saveBanner(){if(!bannerTitle.value.trim()||!bannerImage.value.trim())return alert('أدخل عنوان البنر ورابط الصورة');let id=bannerId.value||uid();data.banners=data.banners.filter(x=>x.id!==id);data.banners.push({id,title:bannerTitle.value.trim(),image:bannerImage.value.trim(),link:bannerLink.value.trim(),enabled:bannerEnabled.value==='true'});persist('تم حفظ البنر');clearBannerForm()}
+function editBanner(id){let b=data.banners.find(x=>x.id===id);bannerId.value=b.id;bannerTitle.value=b.title;bannerImage.value=b.image;bannerLink.value=b.link;bannerEnabled.value=String(b.enabled)}
+function delBanner(id){ask('هل تريد حذف هذا البنر نهائياً؟',()=>{data.banners=data.banners.filter(x=>x.id!==id);persist('تم حذف البنر')})}
+function renderGroups(){groupList.innerHTML=data.groups.map(g=>`<div class="item"><div class="item-main"><b>${esc(g.name)}</b><small>${esc(g.desc||'')} · ${data.movies.filter(m=>m.group===g.id).length} فيلم</small></div><div class="item-actions"><button class="btn small danger" onclick="delGroup('${g.id}')">حذف المجموعة</button></div></div>`).join('');movieGroup.innerHTML=data.groups.map(g=>`<option value="${g.id}">${esc(g.name)}</option>`).join('')}
+function addGroup(){let n=groupName.value.trim();if(!n)return alert('اكتب اسم المجموعة');data.groups.push({id:uid(),name:n,desc:groupDesc.value.trim()});groupName.value=groupDesc.value='';persist('تمت إضافة المجموعة')}
+function delGroup(id){ask('حذف المجموعة؟ سيتم نقل أفلامها إلى مجموعة أخرى إن وجدت، أو حذف ارتباطها بالمجموعة.',()=>{data.groups=data.groups.filter(g=>g.id!==id);data.movies.forEach(m=>{if(m.group===id)m.group=data.groups[0]?.id||''});persist('تم حذف المجموعة')})}
+function renderMovies(){movieList.innerHTML=data.movies.map(m=>`<div class="item"><div class="item-main"><b>${esc(m.title)}</b><small>${esc(data.groups.find(g=>g.id===m.group)?.name||'بدون مجموعة')} · ${m.enabled?'متاح':'مخفي'}</small></div><div class="item-actions"><button class="btn small" onclick="editMovie('${m.id}')">تعديل</button><button class="btn small danger" onclick="delMovie('${m.id}')">حذف</button></div></div>`).join('')||'<p class="muted">لا توجد أفلام بعد.</p>'}
+function clearMovieForm(){['movieId','movieTitle','movieDesc','movieImage','movieUrl'].forEach(id=>document.getElementById(id).value='');movieEnabled.value='true'}
+function saveMovie(){if(!movieTitle.value.trim())return alert('أدخل عنوان الفيلم');let id=movieId.value||uid();data.movies=data.movies.filter(x=>x.id!==id);data.movies.push({id,title:movieTitle.value.trim(),desc:movieDesc.value.trim(),image:movieImage.value.trim(),url:movieUrl.value.trim(),group:movieGroup.value,enabled:movieEnabled.value==='true'});persist('تم حفظ الفيلم');clearMovieForm()}
+function editMovie(id){let m=data.movies.find(x=>x.id===id);movieId.value=m.id;movieTitle.value=m.title;movieDesc.value=m.desc;movieImage.value=m.image;movieUrl.value=m.url;movieGroup.value=m.group;movieEnabled.value=String(m.enabled)}
+function delMovie(id){ask('هل تريد حذف هذا الفيلم؟',()=>{data.movies=data.movies.filter(x=>x.id!==id);persist('تم حذف الفيلم')})}
+function fillTheme(){let t=data.theme;colorPrimary.value=t.primary;colorSecondary.value=t.secondary;colorBackground.value=t.background;colorText.value=t.text;fontFamily.value=t.fontFamily;fontSize.value=t.fontSize;headingSize.value=t.headingSize;buttonSize.value=t.buttonSize}
+function saveTheme(){data.theme={primary:colorPrimary.value,secondary:colorSecondary.value,background:colorBackground.value,text:colorText.value,fontFamily:fontFamily.value,fontSize:+fontSize.value||15,headingSize:+headingSize.value||26,buttonSize:+buttonSize.value||15};persist('تم تطبيق الهوية البصرية');previewTheme()}
+function previewTheme(){let t=data.theme;themePreview.style.cssText=`background:${t.background};color:${t.text};font-family:${t.fontFamily};font-size:${t.fontSize}px;border-color:${t.secondary};padding:25px`;themePreview.innerHTML=`<strong style="color:${t.primary};font-size:${t.headingSize}px">ALMOGHANI LIVE</strong><p>معاينة النصوص والخطوط والألوان</p><button style="background:${t.primary};color:#17110a;border:0;border-radius:9px;padding:10px 18px;font-size:${t.buttonSize}px">زر تجريبي</button>`}
+function resetTheme(){ask('استعادة ألوان وخطوط التصميم الافتراضية؟',()=>{data.theme=clone(defaults.theme);fillTheme();saveTheme()})}
+function saveLinks(){data.links={site:siteUrl.value.trim(),contact:contactUrl.value.trim(),ai:aiUrl.value.trim(),live:liveUrl.value.trim()};persist('تم حفظ الروابط')}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='almoghani-live-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let parsed=JSON.parse(r.result);if(!parsed.buttons||!parsed.theme)throw Error();ask('سيتم استبدال إعدادات الموقع الحالية بالنسخة المستوردة. متابعة؟',()=>{data={...clone(defaults),...parsed};persist('تم استيراد النسخة الاحتياطية')})}catch(err){alert('ملف النسخة غير صالح')}e.target.value=''};r.readAsText(f)}
+function confirmReset(){ask('سيتم حذف جميع إعدادات المحتوى واستعادة القيم الافتراضية. هل أنت متأكد؟',()=>{data=clone(defaults);persist('تمت إعادة ضبط البيانات')})}
+function renderAll(){renderButtons();renderBanners();renderGroups();renderMovies();fillTheme();mButtons.textContent=data.buttons.length;mBanners.textContent=data.banners.length;mMovies.textContent=data.movies.length;mGroups.textContent=data.groups.length;fallbackType.value=data.fallback.type;fallbackTitle.value=data.fallback.title;fallbackText.value=data.fallback.text;fallbackUrl.value=data.fallback.url;fallbackEnabled.value=String(data.fallback.enabled);siteUrl.value=data.links.site;contactUrl.value=data.links.contact;aiUrl.value=data.links.ai;liveUrl.value=data.links.live;previewFallback();previewTheme()}
+renderAll();
+window.addEventListener('storage',()=>{data=load();renderAll()});
+</script></body></html>
